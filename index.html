@@ -3575,7 +3575,7 @@ function sendInvoiceSms(coName){
   if(!phone){ showToast('❌ '+coName+'의 연락처가 없습니다.'); return; }
   var text = makeInvoiceSmsBody(coName, payout);
   showToast('📤 '+coName+' 발송 중...');
-  fetch(GAS_URL, {
+  fetch(SMS_GAS_URL, {
     method:'POST',
     body: JSON.stringify({ type:'sms', to: phone.replace(/[^0-9]/g,''), text: text })
   })
@@ -3666,7 +3666,7 @@ function _sendInvoiceSmsList(targets){
   showToast('📤 '+total+'곳 발송 시작...');
   targets.forEach(function(t){
     var text = makeInvoiceSmsBody(t.co, t.payout);
-    fetch(GAS_URL, {
+    fetch(SMS_GAS_URL, {
       method:'POST',
       body: JSON.stringify({ type:'sms', to: t.phone.replace(/[^0-9]/g,''), text: text })
     })
@@ -5227,6 +5227,8 @@ function confirmRentMatch(){
 // ── CHECKLIST TAB ──
 // ══════════════════════════════════════════
 var GAS_URL = 'https://script.google.com/macros/s/AKfycbwTVLebbpES7ZYqeyI7Z-H8tZ8i4K7xr9Dq9I5WGDYDAxB195SbUJYkjcuWQb3eTg/exec';
+// 문자(솔라피) 전용 GAS — 사진/비품 업로드용 GAS_URL과 분리 (2026-11-29)
+var SMS_GAS_URL = 'https://script.google.com/macros/s/AKfycbxe2hOWS39sMIBV5uLnlPFreTrBHvp3fKjPiDQ-VO852C24xuWXv6enMwmZQnWr_ZdO1w/exec';
 
 // 도단위 약칭 추출 ("경기도" → "경기", "서울특별시" → "서울" 등)
 function _sidoShort(sido){
@@ -6018,7 +6020,7 @@ function sendExtAppSmsList(targetSites, dateStr){
   showToast('📤 '+total+'곳 발송 시작...');
   targetSites.forEach(function(s){
     var text = decodeURIComponent(makeExtAppSmsBody(s, dateStr));
-    fetch(GAS_URL, {
+    fetch(SMS_GAS_URL, {
       method:'POST',
       body: JSON.stringify({ type:'sms', to: s.phone.replace(/[^0-9]/g,''), text: text })
     })
@@ -6044,7 +6046,7 @@ function sendSolapiList(targets){
     var s = t.s;
     var dateStr = t.dates[t.dates.length-1];
     var text = decodeURIComponent(makeSmsBody(s, dateStr));
-    fetch(GAS_URL, {
+    fetch(SMS_GAS_URL, {
       method:'POST',
       body: JSON.stringify({ type:'sms', to: s.phone.replace(/[^0-9]/g,''), text: text })
     })
